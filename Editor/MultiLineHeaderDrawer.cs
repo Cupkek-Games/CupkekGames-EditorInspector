@@ -2,12 +2,14 @@
 using UnityEditor;
 using UnityEngine;
 using UnityEngine.UIElements;
+using Unity.Scripting.LifecycleManagement;
 
 namespace CupkekGames.EditorInspector.Editor
 {
     [CustomPropertyDrawer(typeof(MultiLineHeaderAttribute))]
-    public class MultiLineHeaderDrawer : DecoratorDrawer
+    public partial class MultiLineHeaderDrawer : DecoratorDrawer
     {
+        [AutoStaticsCleanup]
         private static GUIStyle _style;
 
         private static GUIStyle Style
